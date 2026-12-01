@@ -7,9 +7,13 @@ public import Foundation
 /// only and are never written to disk.
 public struct NameRules: Sendable, Hashable {
     public let caseSensitive: Bool
+    /// The alphabet names are ordered by: the user's language and region, as in Finder (Czech puts
+    /// "Č" right after "C", not after "Z").
+    public let locale: Locale
 
-    public init(caseSensitive: Bool) {
+    public init(caseSensitive: Bool, locale: Locale = .autoupdatingCurrent) {
         self.caseSensitive = caseSensitive
+        self.locale = locale
     }
 
     /// APFS and HFS+ default: case-insensitive, case-preserving.
@@ -37,12 +41,12 @@ public struct NameRules: Sendable, Hashable {
         key(a) == key(b)
     }
 
-    /// Finder-like natural order: case-insensitive, numbers compared by value
-    /// ("file2" < "file10"), with a deterministic tie-break.
+    /// Finder-like natural order: by the locale's alphabet, case-insensitive, numbers compared by
+    /// value ("file2" < "file10"), with a deterministic tie-break.
     public func order(_ a: String, _ b: String) -> ComparisonResult {
         let na = a.precomposedStringWithCanonicalMapping
         let nb = b.precomposedStringWithCanonicalMapping
-        let primary = na.compare(nb, options: [.caseInsensitive, .numeric], range: nil, locale: nil)
+        let primary = na.compare(nb, options: [.caseInsensitive, .numeric], range: nil, locale: locale)
         if primary != .orderedSame { return primary }
         let tie = Self.scalarCompare(na, nb)
         if tie != .orderedSame { return tie }
