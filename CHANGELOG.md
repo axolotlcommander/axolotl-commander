@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-01
+
+### Fixed
+
+- Sorting by name follows the alphabet of your language, as in Finder: in Czech "Č" comes right after "C" and "Ž"
+  after "Z", instead of all accented letters after "Z". The same order applies in Synchronize Folders and other
+  name-sorted lists.
+
 ## [0.11.0] - 2026-11-26
 
 ### Added

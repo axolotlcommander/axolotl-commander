@@ -5,6 +5,14 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ve
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-01
+
+### Opraveno
+
+- Řazení podle jména se řídí abecedou vašeho jazyka jako ve Finderu: v češtině následuje „Č“ hned za „C“ a „Ž“ za „Z“,
+  místo aby všechna písmena s diakritikou skončila až za „Z“. Stejně se řadí i v okně Synchronizovat složky a v dalších
+  seznamech řazených podle jména.
+
 ## [0.11.0] - 2026-11-26
 
 ### Přidáno

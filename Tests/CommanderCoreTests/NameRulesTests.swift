@@ -39,6 +39,17 @@ import Foundation
         #expect(r.order("a", "A") == (r.order("A", "a") == .orderedAscending ? .orderedDescending : .orderedAscending))
     }
 
+    @Test func orderFollowsTheLocaleAlphabet() {
+        let cs = NameRules(caseSensitive: false, locale: Locale(identifier: "cs_CZ"))
+        let names = ["Zebra", "Čáp", "Cesta", "Šnek", "Sova", "Řeka", "Rak", "Žába", "Adam", "Ábel", "dům", "Ďábel"]
+        #expect(names.sorted { cs.order($0, $1) == .orderedAscending }
+            == ["Ábel", "Adam", "Cesta", "Čáp", "Ďábel", "dům", "Rak", "Řeka", "Sova", "Šnek", "Zebra", "Žába"])
+        // Other languages keep accented letters next to their base letter, never after "Z".
+        let en = NameRules(caseSensitive: false, locale: Locale(identifier: "en_US"))
+        #expect(en.order("Čáp", "Zebra") == .orderedAscending)
+        #expect(cs.order("file2", "file10") == .orderedAscending)
+    }
+
     @Test func volumeRulesDefaultForMissingPath() {
         _ = NameRules.forVolume(containing: URL(fileURLWithPath: "/definitely/not/here"))
         #expect(!NameRules.forVolume(containing: URL(fileURLWithPath: "/")).caseSensitive)

@@ -109,8 +109,8 @@ private func sortedByFileName(_ files: [FileItem], ascending: Bool, rules: NameR
     }
     let options: String.CompareOptions = [.caseInsensitive, .numeric]
     return keyed.sorted { a, b in
-        var r = a.own.compare(b.own, options: options)
-        if r == .orderedSame { r = a.path.compare(b.path, options: options) }
+        var r = a.own.compare(b.own, options: options, range: nil, locale: rules.locale)
+        if r == .orderedSame { r = a.path.compare(b.path, options: options, range: nil, locale: rules.locale) }
         if r == .orderedSame { r = rules.order(a.item.name, b.item.name) }
         if !ascending, r != .orderedSame { r = r == .orderedAscending ? .orderedDescending : .orderedAscending }
         return r == .orderedAscending

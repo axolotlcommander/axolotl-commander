@@ -26,6 +26,17 @@ import Foundation
         #expect(names(SortSpec(field: .name, ascending: false)) == ["..", "zeta", "Alpha", "b.txt", "a10.zip", "a2.md"])
     }
 
+    @Test func nameOrderFollowsTheLocaleAlphabet() {
+        let cs = NameRules(caseSensitive: false, locale: Locale(identifier: "cs_CZ"))
+        let items = [file("Zápis.txt"), file("Čísla.txt"), file("Cena.txt"), dir("Žluté"), dir("Červené"), dir("Modré")]
+        #expect(sortItems(items, by: .default, rules: cs).map(\.name)
+            == ["Červené", "Modré", "Žluté", "Cena.txt", "Čísla.txt", "Zápis.txt"])
+        // Branch view sorts by the file's own name with the same alphabet.
+        let branch = [file("b/Zápis.txt"), file("a/Čísla.txt"), file("c/Cena.txt")]
+        #expect(sortItems(branch, by: .default, rules: cs, byFileName: true).map(\.fileName)
+            == ["Cena.txt", "Čísla.txt", "Zápis.txt"])
+    }
+
     @Test func otherFields() {
         #expect(names(SortSpec(field: .ext)) == ["..", "Alpha", "zeta", "a2.md", "b.txt", "a10.zip"])
         #expect(Array(names(SortSpec(field: .size)).suffix(3)) == ["a10.zip", "b.txt", "a2.md"])
