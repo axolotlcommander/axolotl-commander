@@ -5,6 +5,14 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ve
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-16
+
+### Opraveno
+
+- Enter teď potvrdí otázku před trvalým smazáním (F8 na svazku bez Koše, Okamžitě smazat…, F8 v archivu nebo na
+  serveru): „Smazat trvale“ nebo „Smazat“ je výchozí tlačítko, Esc otázku zruší. Dřív Enter otázku jen zavřel a nic
+  se nesmazalo, přestože rámeček fokusu byl na tlačítku pro smazání.
+
 ## [0.11.1] - 2026-12-01
 
 ### Opraveno

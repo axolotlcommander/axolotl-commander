@@ -493,9 +493,8 @@ extension OperationsController {
             let confirm = alert.addButton(withTitle: String(localized: "Delete"))
             confirm.hasDestructiveAction = true
             alert.addButton(withTitle: String(localized: "Cancel"))
-            // Return must not delete by accident: Cancel is the default.
-            confirm.keyEquivalent = ""
-            alert.buttons[1].keyEquivalent = "\r"
+            // Return deletes (the default button), Escape cancels.
+            alert.buttons[1].keyEquivalent = "\u{1b}"
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: String(localized: "Deleting…"), urls: [archive.archive])
             perform(state) {

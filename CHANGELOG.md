@@ -5,6 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-16
+
+### Fixed
+
+- Return now confirms the question before a permanent delete (F8 on a volume without a Trash, Delete Immediately…, F8 in
+  an archive or on a server): "Delete Permanently" or "Delete" is the default button, Escape cancels. Before, Return
+  closed the question and nothing was deleted, though the focus ring was on the delete button.
+
 ## [0.11.1] - 2026-12-01
 
 ### Fixed
