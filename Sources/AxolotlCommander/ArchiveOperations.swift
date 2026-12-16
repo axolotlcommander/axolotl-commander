@@ -490,12 +490,9 @@ extension OperationsController {
             alert.alertStyle = .critical
             alert.messageText = String(localized: "Delete \(Self.describe(urls)) from “\(archive.archive.lastPathComponent)”?")
             alert.informativeText = String(localized: "This can’t be undone.")
-            let confirm = alert.addButton(withTitle: String(localized: "Delete"))
-            confirm.hasDestructiveAction = true
+            alert.addButton(withTitle: String(localized: "Delete"))
             alert.addButton(withTitle: String(localized: "Cancel"))
-            // Return must not delete by accident: Cancel is the default.
-            confirm.keyEquivalent = ""
-            alert.buttons[1].keyEquivalent = "\r"
+            alert.confirmsWithReturn()
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: String(localized: "Deleting…"), urls: [archive.archive])
             perform(state) {

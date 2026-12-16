@@ -81,3 +81,16 @@ enum DialogKeys {
         return true
     }
 }
+
+extension NSAlert {
+    /// The first button (the action) is the default and has the focus, so Return confirms; Escape
+    /// presses the second (Cancel). The action button is not styled destructive: AppKit takes
+    /// Return away from a destructive button whenever it lays the alert out (macOS 26).
+    func confirmsWithReturn() {
+        guard buttons.count > 1 else { return }
+        buttons[0].keyEquivalent = "\r"
+        buttons[1].keyEquivalent = "\u{1b}"
+        layout()
+        window.initialFirstResponder = buttons[0]
+    }
+}

@@ -259,14 +259,9 @@ final class OperationsController {
             alert.alertStyle = permanently ? .critical : .warning
             alert.messageText = permanently ? String(localized: "Delete \(names) immediately?") : String(localized: "Move \(names) to the Trash?")
             alert.informativeText = permanently ? String(localized: "This can’t be undone.") : String(localized: "You can put them back from the Trash.")
-            let confirm = alert.addButton(withTitle: permanently ? String(localized: "Delete") : String(localized: "Move to Trash"))
-            confirm.hasDestructiveAction = permanently
+            alert.addButton(withTitle: permanently ? String(localized: "Delete") : String(localized: "Move to Trash"))
             alert.addButton(withTitle: String(localized: "Cancel"))
-            if permanently {
-                // Return must not delete by accident: Cancel is the default.
-                confirm.keyEquivalent = ""
-                alert.buttons[1].keyEquivalent = "\r"
-            }
+            alert.confirmsWithReturn()
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: permanently ? String(localized: "Deleting…") : String(localized: "Moving to Trash…"),
                                        urls: urls)
@@ -304,7 +299,7 @@ final class OperationsController {
     }
 
     /// Asks before moving `plan` to the Trash. With items that would be deleted permanently,
-    /// the question lists them and Cancel is the default button. false = do nothing.
+    /// the question lists them. false = do nothing.
     static func confirmTrash(_ plan: DeletePlan, in window: NSWindow?) async -> Bool {
         let alert = NSAlert()
         let stay = plan.unremovable.isEmpty ? "" : "\n\n" + String(localized: "You can’t delete \(describe(plan.unremovable)) there; they stay where they are.")
@@ -334,12 +329,9 @@ final class OperationsController {
             text += "\n\n" + String(localized: "The other \(describe(plan.toTrash)) will be moved to the Trash.")
         }
         alert.informativeText = text + stay
-        let delete = alert.addButton(withTitle: String(localized: "Delete Permanently"))
-        delete.hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Delete Permanently"))
         alert.addButton(withTitle: String(localized: "Cancel"))
-        // Return must not delete by accident: Cancel is the default.
-        delete.keyEquivalent = ""
-        alert.buttons[1].keyEquivalent = "\r"
+        alert.confirmsWithReturn()
         return await present(alert, in: window) == .alertFirstButtonReturn
     }
 

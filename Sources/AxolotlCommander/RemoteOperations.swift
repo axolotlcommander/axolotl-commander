@@ -152,7 +152,7 @@ extension OperationsController {
         }
     }
 
-    /// F8 on a server: always permanent, so Cancel is the default button.
+    /// F8 on a server: always permanent; the question says so. Return deletes, Escape cancels.
     func deleteOnServer(_ urls: [URL]) {
         let items = urls.compactMap(RemoteURL.parse)
         guard let endpoint = items.first?.endpoint else { return }
@@ -161,10 +161,9 @@ extension OperationsController {
             alert.alertStyle = .critical
             alert.messageText = String(localized: "Delete \(Self.describe(urls)) on \(RemoteURL.displayName(endpoint))?")
             alert.informativeText = String(localized: "Files deleted on a server can’t be put back.")
-            let confirm = alert.addButton(withTitle: String(localized: "Delete"))
-            confirm.hasDestructiveAction = true
-            confirm.keyEquivalent = ""
-            alert.addButton(withTitle: String(localized: "Cancel")).keyEquivalent = "\r"
+            alert.addButton(withTitle: String(localized: "Delete"))
+            alert.addButton(withTitle: String(localized: "Cancel"))
+            alert.confirmsWithReturn()
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: String(localized: "Deleting…"))
             perform(state) {
