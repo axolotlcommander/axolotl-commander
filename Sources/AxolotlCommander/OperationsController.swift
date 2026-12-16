@@ -259,11 +259,9 @@ final class OperationsController {
             alert.alertStyle = permanently ? .critical : .warning
             alert.messageText = permanently ? String(localized: "Delete \(names) immediately?") : String(localized: "Move \(names) to the Trash?")
             alert.informativeText = permanently ? String(localized: "This can’t be undone.") : String(localized: "You can put them back from the Trash.")
-            let confirm = alert.addButton(withTitle: permanently ? String(localized: "Delete") : String(localized: "Move to Trash"))
-            confirm.hasDestructiveAction = permanently
+            alert.addButton(withTitle: permanently ? String(localized: "Delete") : String(localized: "Move to Trash"))
             alert.addButton(withTitle: String(localized: "Cancel"))
-            // Return confirms (the focused, default button), Escape cancels.
-            alert.buttons[1].keyEquivalent = "\u{1b}"
+            alert.confirmsWithReturn()
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: permanently ? String(localized: "Deleting…") : String(localized: "Moving to Trash…"),
                                        urls: urls)
@@ -331,11 +329,9 @@ final class OperationsController {
             text += "\n\n" + String(localized: "The other \(describe(plan.toTrash)) will be moved to the Trash.")
         }
         alert.informativeText = text + stay
-        let delete = alert.addButton(withTitle: String(localized: "Delete Permanently"))
-        delete.hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Delete Permanently"))
         alert.addButton(withTitle: String(localized: "Cancel"))
-        // Return deletes (the focused, default button), Escape cancels.
-        alert.buttons[1].keyEquivalent = "\u{1b}"
+        alert.confirmsWithReturn()
         return await present(alert, in: window) == .alertFirstButtonReturn
     }
 

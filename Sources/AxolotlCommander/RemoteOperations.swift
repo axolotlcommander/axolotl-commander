@@ -161,9 +161,9 @@ extension OperationsController {
             alert.alertStyle = .critical
             alert.messageText = String(localized: "Delete \(Self.describe(urls)) on \(RemoteURL.displayName(endpoint))?")
             alert.informativeText = String(localized: "Files deleted on a server can’t be put back.")
-            let confirm = alert.addButton(withTitle: String(localized: "Delete"))
-            confirm.hasDestructiveAction = true
-            alert.addButton(withTitle: String(localized: "Cancel")).keyEquivalent = "\u{1b}"
+            alert.addButton(withTitle: String(localized: "Delete"))
+            alert.addButton(withTitle: String(localized: "Cancel"))
+            alert.confirmsWithReturn()
             guard let window, await alert.beginSheetModal(for: window) == .alertFirstButtonReturn else { return }
             let state = OperationState(title: String(localized: "Deleting…"))
             perform(state) {
